@@ -1,0 +1,1294 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TORPE | Galería</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f5f5f5;
+      color:#1a1a1a;
+    }
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      background:rgba(17,17,17,0.92);
+      backdrop-filter:blur(10px);
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-family:'Orbitron',sans-serif;
+      font-size:1.8rem;
+      color:white;
+      letter-spacing:4px;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-size:0.95rem;
+      font-weight:500;
+      transition:0.3s ease;
+      position:relative;
+    }
+
+    .nav-links a:hover{
+      color:#cfcfcf;
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0%;
+      height:2px;
+      background:white;
+      transition:0.3s ease;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    header{
+      min-height:70vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px;
+
+      background:
+      linear-gradient(rgba(255,255,255,0.82),rgba(255,255,255,0.9)),
+      url('https://preview.redd.it/my-entire-warhammer-collection-ive-been-into-the-hobby-for-v0-reuju8z067l61.jpg?width=640&crop=smart&auto=webp&s=e99f898933f8f912de3eddad6aa3bad810762d7e');
+
+      background-size:cover;
+      background-position:center;
+
+      padding-top:120px;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      font-family:'Orbitron',sans-serif;
+      letter-spacing:8px;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      max-width:850px;
+      line-height:1.9;
+      color:#303030;
+      font-size:1.1rem;
+    }
+
+    section{
+      padding:90px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.5rem;
+      font-family:'Orbitron',sans-serif;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      max-width:700px;
+      margin:auto;
+      color:#303030;
+      line-height:1.8;
+    }
+
+    .filtros{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-bottom:60px;
+    }
+
+    .filtro-btn{
+      padding:12px 25px;
+      border:none;
+      border-radius:30px;
+      background:#111;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+      font-family:'Poppins',sans-serif;
+    }
+
+    .filtro-btn:hover{
+      transform:translateY(-3px);
+      background:#222;
+    }
+
+    .filtro-btn.active{
+      background:white;
+      color:#111;
+      box-shadow:0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .catalogo{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.35s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .card img{
+      width:100%;
+      height:340px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+      font-size:1.4rem;
+    }
+
+    .card-content p{
+      color:#303030;
+      line-height:1.8;
+    }
+
+    .tag{
+      display:inline-block;
+      margin-top:18px;
+      padding:8px 18px;
+      background:#111;
+      color:white;
+      border-radius:30px;
+      font-size:0.85rem;
+      font-weight:600;
+    }
+
+    .carrito-btn{
+      display:block;
+      width:100%;
+      margin-top:20px;
+      padding:14px;
+      border:none;
+      border-radius:15px;
+      background:#111;
+      color:white;
+      font-size:0.95rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+      font-family:'Poppins',sans-serif;
+    }
+
+    .carrito-btn:hover{
+      background:#222;
+      transform:translateY(-3px);
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    footer{
+      margin-top:60px;
+      padding:35px;
+      background:#111;
+      color:#f0f0f0;
+      text-align:center;
+    }
+
+    @media(max-width:900px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .nav-links{
+        justify-content:center;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:2.7rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <nav>
+
+    <a href="index.html" class="logo">TORPE</a>
+
+    <div class="nav-links">
+      <a href="https://sites.google.com/view/torpefigurescoleccion/p%C3%A1gina-principal">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="Galeria.html">Galería</a>
+      <a href="Destacadas.html">Destacados</a>
+      <a href="preventas.php">Preventas</a>
+      <a href="Opiniones.php">Opiniones</a>
+      <a href="contacto.php">Contacto</a>
+    </div>
+
+  </nav>
+
+  <header>
+
+    <div class="hero">
+
+      <h1>GALERÍA TORPE</h1>
+
+      <p>
+        Bienvenido al lugar donde probablemente vas a pasar demasiado tiempo viendo figuras que juraste no comprar.
+      </p>
+
+    </div>
+
+  </header>
+
+  <section>
+
+    <div class="section-title">
+      <h2>Explora la Galería</h2>
+
+      <p>
+        Filtra tus categorías favoritas y descubre cuánto espacio libre le queda realmente a tu habitación.
+      </p>
+    </div>
+
+    <div class="filtros">
+
+      <button class="filtro-btn active" data-filter="all">Todo</button>
+      <button class="filtro-btn" data-filter="anime">Anime</button>
+      <button class="filtro-btn" data-filter="funko">Funko</button>
+      <button class="filtro-btn" data-filter="warhammer">Warhammer</button>
+      <button class="filtro-btn" data-filter="gaming">Gaming</button>
+      <button class="filtro-btn" data-filter="retro">Retro</button>
+      <button class="filtro-btn" data-filter="peliculas">Películas</button>
+
+    </div>
+
+    <div class="catalogo">
+
+<!-- PRODUCTO -->
+
+<div class="card anime">
+
+  <img src="https://m.media-amazon.com/images/I/61u41GLsl9L.jpg">
+
+  <div class="card-content">
+
+    <h3>Dragon Spirit</h3>
+
+    <p>
+      Probablemente gritó durante 15 episodios antes de atacar.
+    </p>
+
+    <span class="tag">Anime</span>
+
+    <form action="carrito.php" method="POST">
+
+      <input type="hidden" name="nombre" value="Dragon Spirit">
+
+      <input type="hidden" name="precio" value="1299">
+
+      <input type="hidden" name="imagen" value="https://m.media-amazon.com/images/I/61u41GLsl9L.jpg">
+
+      <button type="submit" name="agregar" class="carrito-btn">
+        Agregar al carrito
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- PRODUCTO -->
+
+<div class="card anime">
+
+  <img src="https://m.media-amazon.com/images/I/71sZ6jdLvfL._AC_UF894,1000_QL80_.jpg">
+
+  <div class="card-content">
+
+    <h3>Albedo</h3>
+
+    <p>
+      Hermosa y cero paciencia.
+    </p>
+
+    <span class="tag">Anime</span>
+
+    <form action="carrito.php" method="POST">
+
+      <input type="hidden" name="nombre" value="Albedo">
+
+      <input type="hidden" name="precio" value="1450">
+
+      <input type="hidden" name="imagen" value="https://m.media-amazon.com/images/I/71sZ6jdLvfL._AC_UF894,1000_QL80_.jpg">
+
+      <button type="submit" name="agregar" class="carrito-btn">
+        Agregar al carrito
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- PRODUCTO -->
+
+<div class="card funko">
+
+  <img src="https://m.media-amazon.com/images/I/61HYXfTnGAL._AC_SX679_.jpg">
+
+  <div class="card-content">
+
+    <h3>Roy Mustang</h3>
+
+    <p>
+      Nunca compras solo uno. Nunca.
+    </p>
+
+    <span class="tag">Funko</span>
+
+    <form action="carrito.php" method="POST">
+
+      <input type="hidden" name="nombre" value="Roy Mustang">
+
+      <input type="hidden" name="precio" value="699">
+
+      <input type="hidden" name="imagen" value="https://m.media-amazon.com/images/I/61HYXfTnGAL._AC_SX679_.jpg">
+
+      <button type="submit" name="agregar" class="carrito-btn">
+        Agregar al carrito
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- PRODUCTO -->
+
+<div class="card warhammer">
+
+  <img src="https://m.media-amazon.com/images/I/61E9qQEgrAL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Primarch Guilliman</h3>
+
+    <p>
+      Más metal que tus playlists.
+    </p>
+
+    <span class="tag">Warhammer</span>
+
+    <form action="carrito.php" method="POST">
+
+      <input type="hidden" name="nombre" value="Primarch Guilliman">
+
+      <input type="hidden" name="precio" value="2499">
+
+      <input type="hidden" name="imagen" value="https://m.media-amazon.com/images/I/61E9qQEgrAL._AC_SX425_.jpg">
+
+      <button type="submit" name="agregar" class="carrito-btn">
+        Agregar al carrito
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- PRODUCTO -->
+
+<div class="card gaming">
+
+  <img src="https://m.media-amazon.com/images/I/81WJgi64WKL._AC_SX466_.jpg">
+
+  <div class="card-content">
+
+    <h3>Kratos</h3>
+
+    <p>
+      Probablemente derrotó a un jefe final hoy.
+    </p>
+
+    <span class="tag">Gaming</span>
+
+    <form action="carrito.php" method="POST">
+
+      <input type="hidden" name="nombre" value="Kratos">
+
+      <input type="hidden" name="precio" value="1799">
+
+      <input type="hidden" name="imagen" value="https://m.media-amazon.com/images/I/81WJgi64WKL._AC_SX466_.jpg">
+
+      <button type="submit" name="agregar" class="carrito-btn">
+        Agregar al carrito
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- GAMING -->
+<!-- ========================= -->
+
+<div class="card gaming">
+  <img src="https://m.media-amazon.com/images/I/71TLO-QZiYL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Frank Woods</h3>
+
+    <p>
+      Más vidas extra que sentido común.
+    </p>
+
+    <span class="tag">Gaming</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="20"
+      data-nombre="Frank Woods"
+      data-precio="899"
+      data-imagen="https://m.media-amazon.com/images/I/71TLO-QZiYL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card gaming">
+  <img src="https://m.media-amazon.com/images/I/6117fOKu3wL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Ghost Jawbone</h3>
+
+    <p>
+      RGB suficiente para iluminar tu colonia.
+    </p>
+
+    <span class="tag">Gaming</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="21"
+      data-nombre="Ghost Jawbone"
+      data-precio="1099"
+      data-imagen="https://m.media-amazon.com/images/I/6117fOKu3wL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card gaming">
+  <img src="https://m.media-amazon.com/images/I/61Me3kje38L._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Geralt</h3>
+
+    <p>
+      Velocidad absurda desbloqueada.
+    </p>
+
+    <span class="tag">Gaming</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="22"
+      data-nombre="Geralt"
+      data-precio="1199"
+      data-imagen="https://m.media-amazon.com/images/I/61Me3kje38L._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card gaming">
+  <img src="https://m.media-amazon.com/images/I/81OnB5eburL._AC_SX466_.jpg">
+
+  <div class="card-content">
+
+    <h3>Joel & Ellie</h3>
+
+    <p>
+      Old school y orgulloso.
+    </p>
+
+    <span class="tag">Gaming</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="23"
+      data-nombre="Joel & Ellie"
+      data-precio="1499"
+      data-imagen="https://m.media-amazon.com/images/I/81OnB5eburL._AC_SX466_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<!-- ========================= -->
+<!-- RETRO -->
+<!-- ========================= -->
+
+<div class="card retro">
+  <img src="https://m.media-amazon.com/images/I/61R-fCuZDYL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Mega Man</h3>
+
+    <p>
+      Más difícil que cualquier juego moderno.
+    </p>
+
+    <span class="tag">Retro</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="24"
+      data-nombre="Mega Man"
+      data-precio="799"
+      data-imagen="https://m.media-amazon.com/images/I/61R-fCuZDYL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card retro">
+  <img src="https://m.media-amazon.com/images/I/61WIQ+2TeSL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Link</h3>
+
+    <p>
+      Derrotaba jefes finales con solo 3 vidas.
+    </p>
+
+    <span class="tag">Retro</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="25"
+      data-nombre="Link"
+      data-precio="999"
+      data-imagen="https://m.media-amazon.com/images/I/61WIQ+2TeSL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card retro">
+  <img src="https://m.media-amazon.com/images/I/61AMIP7y7JL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Yoshi</h3>
+
+    <p>
+      Velocidad absurda en resolución cuestionable.
+    </p>
+
+    <span class="tag">Retro</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="26"
+      data-nombre="Yoshi"
+      data-precio="899"
+      data-imagen="https://m.media-amazon.com/images/I/61AMIP7y7JL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<!-- ========================= -->
+<!-- FUNKO -->
+<!-- ========================= -->
+
+<div class="card funko">
+  <img src="https://m.media-amazon.com/images/I/61HYXfTnGAL._AC_SX679_.jpg">
+
+  <div class="card-content">
+
+    <h3>Roy Mustang</h3>
+
+    <p>
+      Nunca compras solo uno. Nunca.
+    </p>
+
+    <span class="tag">Funko</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="10"
+      data-nombre="Roy Mustang"
+      data-precio="799"
+      data-imagen="https://m.media-amazon.com/images/I/61HYXfTnGAL._AC_SX679_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card funko">
+  <img src="https://m.media-amazon.com/images/I/61BzIj0BRgL._AC_SY450_.jpg">
+
+  <div class="card-content">
+
+    <h3>Spider-Man</h3>
+
+    <p>
+      Definitivamente ocupa otra repisa.
+    </p>
+
+    <span class="tag">Funko</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="11"
+      data-nombre="Spider-Man"
+      data-precio="899"
+      data-imagen="https://m.media-amazon.com/images/I/61BzIj0BRgL._AC_SY450_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card funko">
+  <img src="https://m.media-amazon.com/images/I/71dhMJvMG6L._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Olivier Armstrong</h3>
+
+    <p>
+      Tu cartera ya está llorando.
+    </p>
+
+    <span class="tag">Funko</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="12"
+      data-nombre="Olivier Armstrong"
+      data-precio="849"
+      data-imagen="https://m.media-amazon.com/images/I/71dhMJvMG6L._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card funko">
+  <img src="https://m.media-amazon.com/images/I/61s4xy95XZL._AC_SX450_.jpg">
+
+  <div class="card-content">
+
+    <h3>Harry Potter</h3>
+
+    <p>
+      Cute… pero peligrosamente coleccionable.
+    </p>
+
+    <span class="tag">Funko</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="13"
+      data-nombre="Harry Potter"
+      data-precio="699"
+      data-imagen="https://m.media-amazon.com/images/I/61s4xy95XZL._AC_SX450_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card funko">
+  <img src="https://m.media-amazon.com/images/I/61M6qNefcbL._AC_SY450_.jpg">
+
+  <div class="card-content">
+
+    <h3>L - Death Note</h3>
+
+    <p>
+      Demasiada nostalgia en una caja pequeña.
+    </p>
+
+    <span class="tag">Funko</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="14"
+      data-nombre="L - Death Note"
+      data-precio="949"
+      data-imagen="https://m.media-amazon.com/images/I/61M6qNefcbL._AC_SY450_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card funko">
+  <img src="https://m.media-amazon.com/images/I/71AEm9qNjVL._AC_SY450_.jpg">
+
+  <div class="card-content">
+
+    <h3>Ryuk</h3>
+
+    <p>
+      Edición limitada para destruir tu presupuesto.
+    </p>
+
+    <span class="tag">Funko</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="15"
+      data-nombre="Ryuk"
+      data-precio="1099"
+      data-imagen="https://m.media-amazon.com/images/I/71AEm9qNjVL._AC_SY450_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card funko">
+  <img src="https://m.media-amazon.com/images/I/61c3aBH1OqL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Gengar</h3>
+
+    <p>
+      Pequeño, adorable y caro inexplicablemente.
+    </p>
+
+    <span class="tag">Funko</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="16"
+      data-nombre="Gengar"
+      data-precio="999"
+      data-imagen="https://m.media-amazon.com/images/I/61c3aBH1OqL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<!-- ========================= -->
+<!-- WARHAMMER 40K -->
+<!-- ========================= -->
+
+<div class="card warhammer">
+  <img src="https://m.media-amazon.com/images/I/711qm4YvPhL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Chaos Bringer</h3>
+
+    <p>
+      Probablemente hereje, pero se ve increíble.
+    </p>
+
+    <span class="tag">Warhammer</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="31"
+      data-nombre="Chaos Bringer"
+      data-precio="2199"
+      data-imagen="https://m.media-amazon.com/images/I/711qm4YvPhL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card warhammer">
+  <img src="https://m.media-amazon.com/images/I/61wtOHBKkxL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Marneus Calgar</h3>
+
+    <p>
+      Demasiado épico para una sola repisa.
+    </p>
+
+    <span class="tag">Warhammer</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="32"
+      data-nombre="Marneus Calgar"
+      data-precio="2799"
+      data-imagen="https://m.media-amazon.com/images/I/61wtOHBKkxL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card warhammer">
+  <img src="https://m.media-amazon.com/images/I/61lgbeHxMsL._AC_SY450_.jpg">
+
+  <div class="card-content">
+
+    <h3>Space Marine</h3>
+
+    <p>
+      Armaduras gigantes y cero sutileza.
+    </p>
+
+    <span class="tag">Warhammer</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="33"
+      data-nombre="Space Marine"
+      data-precio="1899"
+      data-imagen="https://m.media-amazon.com/images/I/61lgbeHxMsL._AC_SY450_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card warhammer">
+  <img src="https://m.media-amazon.com/images/I/71TjMl2NwuL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Blood Angels</h3>
+
+    <p>
+      Más caro que tus decisiones financieras.
+    </p>
+
+    <span class="tag">Warhammer</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="34"
+      data-nombre="Blood Angels"
+      data-precio="2599"
+      data-imagen="https://m.media-amazon.com/images/I/71TjMl2NwuL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card warhammer">
+  <img src="https://m.media-amazon.com/images/I/71plr8eXZOL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Sanguinius Primarch</h3>
+
+    <p>
+      Demasiada energía de jefe final.
+    </p>
+
+    <span class="tag">Warhammer</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="35"
+      data-nombre="Sanguinius Primarch"
+      data-precio="2999"
+      data-imagen="https://m.media-amazon.com/images/I/71plr8eXZOL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<!-- ========================= -->
+<!-- PELÍCULAS -->
+<!-- ========================= -->
+
+<div class="card peliculas">
+  <img src="https://m.media-amazon.com/images/I/61KzHZPoEsL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>Michael Myers</h3>
+
+    <p>
+      Salvó la galaxia otra vez. Qué sorpresa.
+    </p>
+
+    <span class="tag">Películas</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="27"
+      data-nombre="Michael Myers"
+      data-precio="1199"
+      data-imagen="https://m.media-amazon.com/images/I/61KzHZPoEsL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card peliculas">
+  <img src="https://m.media-amazon.com/images/I/81XrTEFn6PL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>TDP</h3>
+
+    <p>
+      La física dejó de importar hace varias películas.
+    </p>
+
+    <span class="tag">Películas</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="28"
+      data-nombre="TDP"
+      data-precio="1399"
+      data-imagen="https://m.media-amazon.com/images/I/81XrTEFn6PL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<div class="card peliculas">
+  <img src="https://m.media-amazon.com/images/I/717rOIHVBHL._AC_SX425_.jpg">
+
+  <div class="card-content">
+
+    <h3>DC Deluxe WV1</h3>
+
+    <p>
+      Explosiones gigantes y cero sentido común.
+    </p>
+
+    <span class="tag">Películas</span>
+
+    <button 
+      class="carrito-btn"
+      data-id="29"
+      data-nombre="DC Deluxe WV1"
+      data-precio="1599"
+      data-imagen="https://m.media-amazon.com/images/I/717rOIHVBHL._AC_SX425_.jpg"
+    >
+      Agregar al carrito
+    </button>
+
+  </div>
+</div>
+
+<!-- PRODUCTO -->
+
+<div class="card retro">
+
+  <img src="https://m.media-amazon.com/images/I/51lcI6yg50L._AC_SY550_.jpg">
+
+  <div class="card-content">
+
+    <h3>Mario</h3>
+
+    <p>
+      Sobrevivió a miles de fichas arcade.
+    </p>
+
+    <span class="tag">Retro</span>
+
+    <form action="carrito.php" method="POST">
+
+      <input type="hidden" name="nombre" value="Mario">
+
+      <input type="hidden" name="precio" value="899">
+
+      <input type="hidden" name="imagen" value="https://m.media-amazon.com/images/I/51lcI6yg50L._AC_SY550_.jpg">
+
+      <button type="submit" name="agregar" class="carrito-btn">
+        Agregar al carrito
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- PRODUCTO -->
+
+<div class="card peliculas">
+
+  <img src="https://m.media-amazon.com/images/I/715lhLgTAML._AC_SX450_.jpg">
+
+  <div class="card-content">
+
+    <h3>Robocop</h3>
+
+    <p>
+      Habla poco y tiene demasiados problemas emocionales.
+    </p>
+
+    <span class="tag">Películas</span>
+
+    <form action="carrito.php" method="POST">
+
+      <input type="hidden" name="nombre" value="Robocop">
+
+      <input type="hidden" name="precio" value="1599">
+
+      <input type="hidden" name="imagen" value="https://m.media-amazon.com/images/I/715lhLgTAML._AC_SX450_.jpg">
+
+      <button type="submit" name="agregar" class="carrito-btn">
+        Agregar al carrito
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- ANIME -->
+<!-- ========================= -->
+
+<div class="card anime">
+
+  <img src="https://emcustomstudios.com/cdn/shop/files/89E48B94-37A1-4171-B017-80F31E81C630.jpg?v=1701890879&width=360">
+
+  <div class="card-content">
+
+    <h3>Ninja</h3>
+
+    <p>
+      Corre más rápido que el desarrollo del guion.
+    </p>
+
+    <span class="tag">Anime</span>
+
+    <form action="carrito.php" method="POST">
+
+      <input type="hidden" name="nombre" value="Ninja">
+
+      <input type="hidden" name="precio" value="1399">
+
+      <input type="hidden" name="imagen" value="https://emcustomstudios.com/cdn/shop/files/89E48B94-37A1-4171-B017-80F31E81C630.jpg?v=1701890879&width=360">
+
+      <button type="submit" name="agregar" class="carrito-btn">
+        Agregar al carrito
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<div class="card anime">
+
+  <img src="https://m.media-amazon.com/images/I/61Cg6yiWPqL._AC_UF894,1000_QL80_.jpg">
+
+  <div class="card-content">
+
+    <h3>Raiden Shogun</h3>
+
+    <p>
+      Definitivamente tiene un poder prohibido.
+    </p>
+
+    <span class="tag">Anime</span>
+
+    <form action="carrito.php" method="POST">
+
+      <input type="hidden" name="nombre" value="Raiden Shogun">
+
+      <input type="hidden" name="precio" value="1899">
+
+      <input type="hidden" name="imagen" value="https://m.media-amazon.com/images/I/61Cg6yiWPqL._AC_UF894,1000_QL80_.jpg">
+
+      <button type="submit" name="agregar" class="carrito-btn">
+        Agregar al carrito
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2026 TORPE | Galería Geek</p>
+  </footer>
+
+  <script>
+
+    const botones = document.querySelectorAll('.filtro-btn');
+    const cards = document.querySelectorAll('.card');
+
+    botones.forEach(boton => {
+
+      boton.addEventListener('click', () => {
+
+        botones.forEach(btn => btn.classList.remove('active'));
+
+        boton.classList.add('active');
+
+        const filtro = boton.getAttribute('data-filter');
+
+        cards.forEach(card => {
+
+          if(filtro === 'all'){
+            card.classList.remove('hidden');
+          }
+
+          else if(card.classList.contains(filtro)){
+            card.classList.remove('hidden');
+          }
+
+          else{
+            card.classList.add('hidden');
+          }
+
+        });
+
+      });
+
+    });
+
+    const botonesCarrito = document.querySelectorAll('.carrito-btn');
+
+    botonesCarrito.forEach(boton => {
+
+      boton.addEventListener('click', () => {
+
+        alert('Producto agregado al carrito 🛒');
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
+```

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TORPE | Figuras Destacadas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f4f4f4;
+      color:#1a1a1a;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .navbar{
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 8%;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(10px);
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .logo{
+      font-size:1.8rem;
+      font-family:'Orbitron',sans-serif;
+      font-weight:700;
+      letter-spacing:4px;
+      color:#111;
+    }
+
+    .nav-links{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#222;
+      font-weight:500;
+      transition:0.3s ease;
+      position:relative;
+    }
+
+    .nav-links a:hover{
+      color:#000;
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0%;
+      height:2px;
+      background:#111;
+      transition:0.3s ease;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    /* ================= HEADER ================= */
+
+    header{
+      height:75vh;
+      background:
+      linear-gradient(rgba(255,255,255,0.75),rgba(255,255,255,0.88)),
+      url('https://preview.redd.it/my-entire-warhammer-collection-ive-been-into-the-hobby-for-v0-reuju8z067l61.jpg?width=640&crop=smart&auto=webp&s=e99f898933f8f912de3eddad6aa3bad810762d7e');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      letter-spacing:8px;
+      color:#111;
+      margin-bottom:20px;
+      font-weight:700;
+      font-family:'Orbitron',sans-serif;
+    }
+
+    .hero p{
+      max-width:800px;
+      margin:auto;
+      line-height:1.8;
+      color:#444;
+      font-size:1.1rem;
+    }
+
+    /* ================= SECCIONES ================= */
+
+    section{
+      padding:90px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.8rem;
+      color:#111;
+      margin-bottom:15px;
+      font-family:'Orbitron',sans-serif;
+    }
+
+    .section-title p{
+      color:#2f2f2f;
+      max-width:700px;
+      margin:auto;
+      line-height:1.7;
+    }
+
+    /* ================= GRID ================= */
+
+    .figuras-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:35px;
+    }
+
+    .figura-card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.35s ease;
+    }
+
+    .figura-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .figura-card img{
+      width:100%;
+      height:360px;
+      object-fit:cover;
+    }
+
+    .contenido{
+      padding:28px;
+    }
+
+    .contenido h3{
+      font-size:1.5rem;
+      margin-bottom:12px;
+      color:#111;
+    }
+
+    .contenido p{
+      color:#303030;
+      line-height:1.8;
+      margin-bottom:18px;
+    }
+
+    .precio{
+      font-size:1.4rem;
+      font-weight:700;
+      color:#000;
+      margin-bottom:20px;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:8px 18px;
+      border-radius:30px;
+      background:#111;
+      color:white;
+      font-size:0.85rem;
+      margin-bottom:20px;
+    }
+
+    .btn{
+      display:inline-block;
+      text-decoration:none;
+      padding:14px 28px;
+      border-radius:40px;
+      background:#111;
+      color:white;
+      transition:0.3s ease;
+      font-weight:500;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      background:#333;
+    }
+
+    /* ================= MODAL ================= */
+
+    .modal{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.75);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:5000;
+      padding:20px;
+    }
+
+    .modal-box{
+      background:white;
+      width:100%;
+      max-width:950px;
+      border-radius:30px;
+      overflow:hidden;
+      display:flex;
+      flex-wrap:wrap;
+      position:relative;
+      animation:aparecer 0.3s ease;
+    }
+
+    .modal-box img{
+      width:400px;
+      max-width:100%;
+      object-fit:cover;
+    }
+
+    .modal-content{
+      flex:1;
+      padding:40px;
+    }
+
+    .modal-content h2{
+      font-size:2rem;
+      margin:15px 0;
+      font-family:'Orbitron',sans-serif;
+    }
+
+    .modal-content p{
+      line-height:1.9;
+      color:#333;
+      margin-bottom:20px;
+    }
+
+    .modal-precio{
+      font-size:1.8rem;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+
+    .modal-badge{
+      display:inline-block;
+      background:#111;
+      color:white;
+      padding:8px 18px;
+      border-radius:30px;
+      font-size:0.85rem;
+    }
+
+    .modal-info{
+      margin-top:20px;
+      padding-left:20px;
+      line-height:2;
+      color:#333;
+    }
+
+    .cerrar{
+      position:absolute;
+      top:15px;
+      right:25px;
+      font-size:2rem;
+      cursor:pointer;
+      color:#111;
+    }
+
+    @keyframes aparecer{
+      from{
+        opacity:0;
+        transform:scale(0.8);
+      }
+
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    footer{
+      margin-top:70px;
+      padding:35px;
+      text-align:center;
+      background:#111;
+      color:#f0f0f0;
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:2.5rem;
+      }
+
+      .modal-box{
+        flex-direction:column;
+      }
+
+      .modal-box img{
+        width:100%;
+        height:300px;
+      }
+
+      .modal-content{
+        padding:25px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">TORPE</div>
+
+    <ul class="nav-links">
+      <li><a href="https://sites.google.com/view/torpefigurescoleccion/p%C3%A1gina-principal">Inicio</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="Destacadas.html">Destacadas</a></li>
+      <li><a href="preventas.php">Preventas</a></li>
+      <li><a href="Galeria.html">Galería</a></li>
+      <li><a href="Opiniones.php">Opiniones</a></li>
+      <li><a href="contacto.php">Contacto</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="hero">
+
+      <h1>FIGURAS DESTACADAS</h1>
+
+      <p>
+        Algunas de las figuras más épicas y exageradamente increíbles de TORPE.
+      </p>
+
+    </div>
+
+  </header>
+
+  <!-- FIGURAS -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Colección Premium</h2>
+      <p>
+        Figuras seleccionadas para destruir tu autocontrol financiero.
+      </p>
+    </div>
+
+    <div class="figuras-grid">
+
+      <!-- CARD 1 -->
+
+      <div class="figura-card">
+
+        <img src="https://www.bitethebulletstudio.com/cdn/shop/files/02_5cf2f990-3a3e-42a3-8de8-e9e4a328b230.jpg?v=1701954686&width=1445">
+
+        <div class="contenido">
+
+          <span class="badge">Anime</span>
+
+          <h3>Samurai Oni</h3>
+
+          <p>
+            Un samurái futurista impresionante con detalles increíbles.
+          </p>
+
+          <div class="precio">$2,499 MXN</div>
+
+          <a href="#" class="btn">Ver Detalles</a>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 2 -->
+
+      <div class="figura-card">
+
+        <img src="https://m.media-amazon.com/images/I/61b2Sg8DrrL._AC_UF894,1000_QL80_.jpg">
+
+        <div class="contenido">
+
+          <span class="badge">Warhammer 40K</span>
+
+          <h3>Imperial Knight</h3>
+
+          <p>
+            Una bestia gigantesca digna del Emperador.
+          </p>
+
+          <div class="precio">$11,799 MXN</div>
+
+          <a href="#" class="btn">Ver Detalles</a>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 3 -->
+
+      <div class="figura-card">
+
+        <img src="https://www.sideshow.com/cdn-cgi/image/width=850,quality=90,f=auto/https://www.sideshow.com/storage/product-images/910536/adam-smasher_cyberpunk-2077_gallery_6495c5560ff0e.jpg">
+
+        <div class="contenido">
+
+          <span class="badge">Gaming</span>
+
+          <h3>Cyber Hunter X</h3>
+
+          <p>
+            Figura futurista llena de detalles y estilo cyberpunk.
+          </p>
+
+          <div class="precio">$3,150 MXN</div>
+
+          <a href="#" class="btn">Ver Detalles</a>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 4 -->
+
+      <div class="figura-card">
+
+        <img src="https://i.etsystatic.com/44280144/r/il/0621d1/7017247289/il_794xN.7017247289_2vjm.jpg">
+
+        <div class="contenido">
+
+          <span class="badge">Comics</span>
+
+          <h3>Dark Vigilante</h3>
+
+          <p>
+            Vigilante oscuro con demasiados problemas emocionales.
+          </p>
+
+          <div class="precio">$2,950 MXN</div>
+
+          <a href="#" class="btn">Ver Detalles</a>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 5 -->
+
+      <div class="figura-card">
+
+        <img src="https://m.media-amazon.com/images/I/61GbZ4msERL.jpg">
+
+        <div class="contenido">
+
+          <span class="badge">Anime</span>
+
+          <h3>Saber</h3>
+
+          <p>
+            Una figura tan detallada que parece salida del anime.
+          </p>
+
+          <div class="precio">$2,199 MXN</div>
+
+          <a href="#" class="btn">Ver Detalles</a>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 6 -->
+
+      <div class="figura-card">
+
+        <img src="https://sarumangames.es/cdn/shop/files/PATRULLAMAESDELCAOSRINESESPACIAL_0008_99070102016_MasterPossession1.jpg?v=1716919593&width=1500">
+
+        <div class="contenido">
+
+          <span class="badge">Warhammer 40K</span>
+
+          <h3>Chaos Marine Elite</h3>
+
+          <p>
+            Caos, destrucción y demasiadas horas pintando miniaturas.
+          </p>
+
+          <div class="precio">$4,250 MXN</div>
+
+          <a href="#" class="btn">Ver Detalles</a>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 7 -->
+
+      <div class="figura-card">
+
+        <img src="https://resources.claroshop.com/medios-plazavip/mkt/624b8ac4861a1_metal-perfiljpg.jpg?scale=500&qlty=75">
+
+        <div class="contenido">
+
+          <span class="badge">Gaming</span>
+
+          <h3>Solid Snake</h3>
+
+          <p>
+            Más estilo táctico que la mayoría de juegos modernos.
+          </p>
+
+          <div class="precio">$2,890 MXN</div>
+
+          <a href="#" class="btn">Ver Detalles</a>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 8 -->
+
+      <div class="figura-card">
+
+        <img src="https://http2.mlstatic.com/D_Q_NP_2X_981916-MLM31942402061_082019-E.webp">
+
+        <div class="contenido">
+
+          <span class="badge">Comics</span>
+
+          <h3>El Batman Que Ríe</h3>
+
+          <p>
+            Misterioso, aterrador y demasiado épico para cualquier repisa.
+          </p>
+
+          <div class="precio">$3,320 MXN</div>
+
+          <a href="#" class="btn">Ver Detalles</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MODAL -->
+
+  <div class="modal" id="modal">
+
+    <div class="modal-box">
+
+      <span class="cerrar" id="cerrarModal">&times;</span>
+
+      <img id="modalImg" src="" alt="Figura">
+
+      <div class="modal-content">
+
+        <span class="modal-badge" id="modalCategoria"></span>
+
+        <h2 id="modalTitulo"></h2>
+
+        <p id="modalDescripcion"></p>
+
+        <div class="modal-precio" id="modalPrecio"></div>
+
+        <ul class="modal-info">
+          <li>✔ Figura oficial coleccionable</li>
+          <li>✔ Edición premium</li>
+          <li>✔ Material de alta calidad</li>
+          <li>✔ Ideal para vitrinas geek</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>© 2026 TORPE | Figuras Destacadas</p>
+  </footer>
+
+  <!-- SCRIPT -->
+
+  <script>
+
+    const botones = document.querySelectorAll(".btn");
+    const modal = document.getElementById("modal");
+
+    const modalImg = document.getElementById("modalImg");
+    const modalTitulo = document.getElementById("modalTitulo");
+    const modalDescripcion = document.getElementById("modalDescripcion");
+    const modalPrecio = document.getElementById("modalPrecio");
+    const modalCategoria = document.getElementById("modalCategoria");
+
+    const cerrarModal = document.getElementById("cerrarModal");
+
+    botones.forEach(btn => {
+
+      btn.addEventListener("click", function(e){
+
+        e.preventDefault();
+
+        const card = this.closest(".figura-card");
+
+        const img = card.querySelector("img").src;
+        const titulo = card.querySelector("h3").textContent;
+        const descripcion = card.querySelector("p").textContent;
+        const precio = card.querySelector(".precio").textContent;
+        const categoria = card.querySelector(".badge").textContent;
+
+        modalImg.src = img;
+        modalTitulo.textContent = titulo;
+        modalDescripcion.textContent = descripcion;
+        modalPrecio.textContent = precio;
+        modalCategoria.textContent = categoria;
+
+        modal.style.display = "flex";
+
+      });
+
+    });
+
+    cerrarModal.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    window.addEventListener("click", (e) => {
+
+      if(e.target === modal){
+        modal.style.display = "none";
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
